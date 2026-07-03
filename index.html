@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Neutral — Minimalistisches Design</title>
+  <meta name="description" content="Eine minimalistische Website mit neutralen, harmonischen Farben und einer Galerie zufälliger Bilder.">
+  <style>
+    /* ── Farbpalette: neutrale, harmonische Töne ─────────────── */
+    :root {
+      --bg:        #faf9f7;  /* warmes Off-White        */
+      --bg-alt:    #f0eeea;  /* helles Sandgrau         */
+      --ink:       #2b2926;  /* weiches Anthrazit       */
+      --ink-soft:  #6f6a63;  /* Taupe-Grau              */
+      --line:      #dedad3;  /* zarte Trennlinie        */
+      --accent:    #a89f91;  /* gedämpftes Greige       */
+      --radius:    2px;
+      --ease:      cubic-bezier(.22, .61, .36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── Navigation ──────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color .3s var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 0 5rem;
+    }
+
+    .hero .kicker {
+      font-size: .78rem;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      max-width: 18ch;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--ink-soft);
+    }
+
+    .hero p {
+      margin-top: 2rem;
+      max-width: 46ch;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .hero .cta {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: .9rem 2.4rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .35s var(--ease), color .35s var(--ease);
+      align-self: flex-start;
+    }
+
+    .hero .cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* ── Abschnitts-Überschriften ────────────────────────────── */
+    section { padding: 5.5rem 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: .02em;
+    }
+
+    .section-head span {
+      font-size: .75rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── Galerie mit zufälligen Bildern ──────────────────────── */
+    .galerie {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .karte {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .karte figure {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--line);
+    }
+
+    .karte img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(.55) contrast(.95);   /* Bilder in die neutrale Palette einbetten */
+      transition: transform .8s var(--ease), filter .8s var(--ease);
+    }
+
+    .karte:hover img {
+      transform: scale(1.04);
+      filter: saturate(.8) contrast(1);
+    }
+
+    .karte figcaption {
+      padding: 1rem 1.15rem 1.2rem;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .neu-laden {
+      display: block;
+      margin: 3rem auto 0;
+      padding: .85rem 2.2rem;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .3s var(--ease), color .3s var(--ease);
+    }
+
+    .neu-laden:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* ── Philosophie ─────────────────────────────────────────── */
+    .philosophie { background: var(--bg-alt); }
+
+    .philosophie .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 3rem;
+    }
+
+    .philosophie h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      margin-bottom: .75rem;
+    }
+
+    .philosophie h3::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    .philosophie p {
+      font-size: .95rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── Zitat ───────────────────────────────────────────────── */
+    .zitat {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .zitat blockquote {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 300;
+      line-height: 1.5;
+      letter-spacing: -.01em;
+    }
+
+    .zitat cite {
+      display: block;
+      margin-top: 1.5rem;
+      font-style: normal;
+      font-size: .78rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── Fußzeile ────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      color: var(--ink-soft);
+    }
+
+    /* ── Sanftes Einblenden ──────────────────────────────────── */
+    .fade {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
+
+    .fade.sichtbar {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 1.25rem; }
+      section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#">Neutral</a>
+      <ul class="nav-links">
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#philosophie">Philosophie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero wrap">
+      <p class="kicker">Studio Neutral</p>
+      <h1>Klarheit entsteht, <em>wenn alles Überflüssige verschwindet.</em></h1>
+      <p>Eine Sammlung ruhiger Momente — reduziert auf das Wesentliche, getragen von neutralen Tönen, die miteinander harmonieren.</p>
+      <a class="cta" href="#galerie">Galerie entdecken</a>
+    </section>
+
+    <!-- Galerie -->
+    <section id="galerie">
+      <div class="wrap">
+        <div class="section-head fade">
+          <h2>Galerie</h2>
+          <span>Zufällige Bilder</span>
+        </div>
+        <div class="galerie" id="galerie-grid"></div>
+        <button class="neu-laden" id="neu-laden" type="button">Neue Bilder laden</button>
+      </div>
+    </section>
+
+    <!-- Philosophie -->
+    <section class="philosophie" id="philosophie">
+      <div class="wrap">
+        <div class="section-head fade">
+          <h2>Philosophie</h2>
+          <span>Weniger, aber besser</span>
+        </div>
+        <div class="grid">
+          <div class="fade">
+            <h3>Reduktion</h3>
+            <p>Jedes Element hat einen Zweck. Was keinen hat, wird weggelassen — so entsteht Raum zum Atmen.</p>
+          </div>
+          <div class="fade">
+            <h3>Harmonie</h3>
+            <p>Warme Off-White-Töne, sanftes Greige und weiches Anthrazit bilden eine Palette, die niemals laut wird.</p>
+          </div>
+          <div class="fade">
+            <h3>Zufall</h3>
+            <p>Die Bilder wechseln bei jedem Besuch. Der Zufall bringt Leben in die Ordnung — kontrolliert, aber nie starr.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zitat -->
+    <section>
+      <div class="wrap zitat fade">
+        <blockquote>„Perfektion ist nicht dann erreicht, wenn es nichts mehr hinzuzufügen gibt, sondern wenn man nichts mehr weglassen kann.“</blockquote>
+        <cite>Antoine de Saint-Exupéry</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div class="wrap">
+      <span>© 2026 Studio Neutral</span>
+      <span>hallo@studio-neutral.de</span>
+      <span>Gestaltet mit Ruhe</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── Zufällige Bilder über picsum.photos laden ─────────────
+    const grid = document.getElementById("galerie-grid");
+    const ANZAHL = 9;
+    const titel = [
+      "Stille", "Struktur", "Fläche", "Licht", "Textur",
+      "Schatten", "Form", "Raum", "Balance", "Linie", "Ruhe", "Tiefe"
+    ];
+
+    // Fallback: abstraktes SVG in den neutralen Tönen der Seite,
+    // falls das externe Bild nicht geladen werden kann (z. B. offline)
+    function ersatzBild(seed) {
+      const zufall = (n) => {
+        // einfacher deterministischer Pseudozufall auf Basis des Seeds
+        const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453;
+        return x - Math.floor(x);
+      };
+      const toene = ["#e8e4dd", "#dedad3", "#cfc9bf", "#bdb5a8", "#a89f91"];
+      let formen = "";
+      for (let n = 0; n < 5; n++) {
+        const cx = Math.round(zufall(n) * 640);
+        const cy = Math.round(zufall(n + 5) * 480);
+        const r  = Math.round(60 + zufall(n + 10) * 180);
+        const f  = toene[Math.floor(zufall(n + 15) * toene.length)];
+        formen += zufall(n + 20) > 0.5
+          ? `<circle cx='${cx}' cy='${cy}' r='${r}' fill='${f}' opacity='.7'/>`
+          : `<rect x='${cx - r}' y='${cy - r}' width='${r * 2}' height='${r * 2}' fill='${f}' opacity='.7'/>`;
+      }
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'>` +
+        `<rect width='640' height='480' fill='#f0eeea'/>${formen}</svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+
+    function bilderLaden() {
+      grid.innerHTML = "";
+      const start = Math.floor(Math.random() * 900);
+      for (let i = 0; i < ANZAHL; i++) {
+        // "seed" liefert bei jedem Aufruf ein anderes, zufälliges Bild
+        const seed = start + i * 7 + Math.floor(Math.random() * 7);
+        const karte = document.createElement("div");
+        karte.className = "karte fade";
+        karte.innerHTML = `
+          <figure>
+            <img src="https://picsum.photos/seed/${seed}/640/480"
+                 alt="Zufälliges Bild ${i + 1}" loading="lazy">
+          </figure>
+          <figcaption>
+            <span>${titel[(seed + i) % titel.length]}</span>
+            <span>№ ${String(i + 1).padStart(2, "0")}</span>
+          </figcaption>`;
+        const img = karte.querySelector("img");
+        img.addEventListener("error", () => { img.src = ersatzBild(seed); }, { once: true });
+        grid.appendChild(karte);
+        beobachter.observe(karte);
+      }
+    }
+
+    // ── Sanftes Einblenden beim Scrollen ──────────────────────
+    const beobachter = new IntersectionObserver((eintraege) => {
+      eintraege.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("sichtbar");
+          beobachter.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".fade").forEach((el) => beobachter.observe(el));
+
+    document.getElementById("neu-laden").addEventListener("click", bilderLaden);
+    bilderLaden();
+  </script>
+</body>
+</html>
